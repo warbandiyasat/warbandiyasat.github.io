@@ -1,0 +1,1230 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>#warbandıyaşat — Calradia Yeniden Çağırıyor</title>
+
+<meta name="description" content="#warbandıyaşat — Türkiye'den dünyaya yayılan Mount & Blade: Warband topluluk projesi.">
+<meta name="theme-color" content="#0b0a08">
+
+<style>
+
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap');
+
+:root {
+    --bg: #090806;
+    --bg2: #11100d;
+    --panel: #15130f;
+    --panel2: #1a1712;
+    --gold: #c99a52;
+    --gold-light: #e2bd7b;
+    --red: #8d2e25;
+    --text: #eee8dc;
+    --muted: #9e988d;
+    --border: rgba(201,154,82,.22);
+    --white-border: rgba(255,255,255,.07);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: Inter, sans-serif;
+    line-height: 1.7;
+    overflow-x: hidden;
+}
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 20;
+    opacity: .035;
+    background-image:
+        url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.8'/%3E%3C/svg%3E");
+}
+
+/* ---------------- NAVBAR ---------------- */
+
+nav {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 72px;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 6%;
+    background: rgba(9,8,6,.75);
+    backdrop-filter: blur(14px);
+    border-bottom: 1px solid var(--white-border);
+}
+
+.logo {
+    font-family: Cinzel, serif;
+    color: var(--gold-light);
+    font-weight: 700;
+    letter-spacing: 2px;
+    font-size: 18px;
+}
+
+.logo span {
+    color: #fff;
+}
+
+nav a {
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 13px;
+    margin-left: 28px;
+    transition: .3s;
+}
+
+nav a:hover {
+    color: var(--gold-light);
+}
+
+/* ---------------- HERO ---------------- */
+
+.hero {
+    min-height: 100vh;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 120px 20px 80px;
+    overflow: hidden;
+}
+
+.hero::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background:
+        radial-gradient(circle at 50% 45%, rgba(141,46,37,.18), transparent 34%),
+        radial-gradient(circle at 50% 80%, rgba(201,154,82,.07), transparent 45%);
+}
+
+.hero::after {
+    content: "";
+    position: absolute;
+    bottom: -180px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 900px;
+    height: 400px;
+    background: rgba(201,154,82,.06);
+    filter: blur(100px);
+}
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+    max-width: 950px;
+}
+
+.eyebrow {
+    font-size: 12px;
+    letter-spacing: 5px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 25px;
+}
+
+.hero h1 {
+    font-family: Cinzel, serif;
+    font-size: clamp(50px, 9vw, 105px);
+    line-height: .95;
+    letter-spacing: -2px;
+    margin-bottom: 25px;
+}
+
+.hero h1 span {
+    color: var(--gold-light);
+}
+
+.hero-sub {
+    max-width: 720px;
+    margin: auto;
+    color: #b7b0a3;
+    font-size: 17px;
+    font-weight: 300;
+}
+
+.hero-meta {
+    margin-top: 42px;
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.badge {
+    padding: 9px 18px;
+    border: 1px solid var(--border);
+    background: rgba(201,154,82,.04);
+    color: var(--gold-light);
+    font-size: 12px;
+    letter-spacing: 1px;
+    border-radius: 100px;
+}
+
+.scroll {
+    position: absolute;
+    bottom: 30px;
+    left: 50%;
+    transform: translateX(-50%);
+    color: #666157;
+    font-size: 10px;
+    letter-spacing: 3px;
+}
+
+/* ---------------- GENERAL ---------------- */
+
+section {
+    padding: 120px 7%;
+    position: relative;
+}
+
+.container {
+    max-width: 1180px;
+    margin: auto;
+}
+
+.section-label {
+    color: var(--gold);
+    text-transform: uppercase;
+    font-size: 11px;
+    letter-spacing: 4px;
+    margin-bottom: 14px;
+}
+
+.section-title {
+    font-family: Cinzel, serif;
+    font-size: clamp(32px, 5vw, 54px);
+    line-height: 1.15;
+    margin-bottom: 25px;
+}
+
+.section-text {
+    color: var(--muted);
+    max-width: 700px;
+    font-size: 16px;
+}
+
+/* ---------------- STORY ---------------- */
+
+.story {
+    background:
+        linear-gradient(180deg, #0b0a08, #100e0b 50%, #0b0a08);
+}
+
+.story-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: center;
+}
+
+.quote {
+    border-left: 2px solid var(--gold);
+    padding-left: 28px;
+    margin-top: 35px;
+}
+
+.quote p {
+    font-family: Cinzel, serif;
+    font-size: 24px;
+    line-height: 1.5;
+    color: #e4d8c4;
+}
+
+.quote small {
+    display: block;
+    color: var(--gold);
+    margin-top: 15px;
+}
+
+/* ---------------- STATS ---------------- */
+
+.stats {
+    padding-top: 40px;
+    padding-bottom: 40px;
+}
+
+.stat-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+}
+
+.stat {
+    text-align: center;
+    padding: 38px 20px;
+    border-right: 1px solid var(--border);
+}
+
+.stat:last-child {
+    border-right: 0;
+}
+
+.stat strong {
+    display: block;
+    font-family: Cinzel, serif;
+    font-size: 39px;
+    color: var(--gold-light);
+}
+
+.stat span {
+    color: var(--muted);
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+/* ---------------- MISSION ---------------- */
+
+.mission {
+    background: #0d0c09;
+}
+
+.mission-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+    margin-top: 60px;
+}
+
+.card {
+    padding: 35px;
+    background: linear-gradient(145deg, #17140f, #100f0c);
+    border: 1px solid var(--white-border);
+    position: relative;
+    overflow: hidden;
+    transition: .35s;
+}
+
+.card:hover {
+    transform: translateY(-6px);
+    border-color: var(--border);
+}
+
+.card::after {
+    content: "";
+    position: absolute;
+    width: 100px;
+    height: 100px;
+    right: -50px;
+    bottom: -50px;
+    border-radius: 50%;
+    background: rgba(201,154,82,.06);
+}
+
+.number {
+    font-family: Cinzel, serif;
+    color: var(--gold);
+    font-size: 13px;
+}
+
+.card h3 {
+    font-family: Cinzel, serif;
+    font-size: 22px;
+    margin: 20px 0 12px;
+}
+
+.card p {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+/* ---------------- SUPPORTERS ---------------- */
+
+.supporters {
+    text-align: center;
+}
+
+.supporter-list {
+    margin-top: 55px;
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.supporter {
+    padding: 15px 24px;
+    border: 1px solid var(--border);
+    background: rgba(255,255,255,.025);
+    color: #d2c9ba;
+    font-size: 13px;
+    transition: .3s;
+}
+
+.supporter:hover {
+    color: var(--gold-light);
+    border-color: var(--gold);
+}
+
+/* ---------------- TIMELINE ---------------- */
+
+.timeline {
+    background: #0d0b09;
+}
+
+.timeline-wrap {
+    max-width: 850px;
+    margin: 60px auto 0;
+    position: relative;
+}
+
+.timeline-wrap::before {
+    content: "";
+    position: absolute;
+    left: 14px;
+    top: 0;
+    bottom: 0;
+    width: 1px;
+    background: var(--border);
+}
+
+.timeline-item {
+    position: relative;
+    padding-left: 60px;
+    padding-bottom: 55px;
+}
+
+.timeline-dot {
+    position: absolute;
+    left: 8px;
+    top: 5px;
+    width: 13px;
+    height: 13px;
+    border: 2px solid var(--gold);
+    border-radius: 50%;
+    background: var(--bg);
+}
+
+.timeline-item h3 {
+    font-family: Cinzel, serif;
+    color: var(--gold-light);
+    margin-bottom: 8px;
+}
+
+.timeline-item p {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+/* ---------------- GLOBAL ---------------- */
+
+.global {
+    text-align: center;
+    overflow: hidden;
+}
+
+.global::before {
+    content: "CALRADIA";
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%,-50%);
+    font-family: Cinzel, serif;
+    font-size: clamp(100px, 20vw, 260px);
+    font-weight: 800;
+    color: rgba(255,255,255,.018);
+    white-space: nowrap;
+    pointer-events: none;
+}
+
+.global-content {
+    position: relative;
+    z-index: 2;
+}
+
+.route {
+    margin: 55px auto;
+    max-width: 700px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.route-side {
+    font-family: Cinzel, serif;
+    font-size: 20px;
+    color: #ddd3c2;
+}
+
+.route-line {
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    width: 180px;
+    margin: 0 25px;
+    position: relative;
+}
+
+.route-line::after {
+    content: "◆";
+    position: absolute;
+    left: 50%;
+    top: -11px;
+    transform: translateX(-50%);
+    color: var(--gold);
+    font-size: 11px;
+}
+
+/* ---------------- DOCUMENTARY ---------------- */
+
+.documentary {
+    background: #100e0b;
+}
+
+.documentary-box {
+    border: 1px solid var(--border);
+    padding: 65px;
+    background:
+        linear-gradient(135deg, rgba(201,154,82,.06), transparent 50%),
+        #13110e;
+    display: grid;
+    grid-template-columns: 1.2fr .8fr;
+    gap: 70px;
+    align-items: center;
+}
+
+.documentary-box p {
+    color: var(--muted);
+    margin-bottom: 20px;
+}
+
+.documentary-side {
+    text-align: center;
+    border-left: 1px solid var(--border);
+    padding-left: 50px;
+}
+
+.documentary-side strong {
+    font-family: Cinzel, serif;
+    display: block;
+    font-size: 60px;
+    color: var(--gold-light);
+}
+
+.documentary-side span {
+    color: var(--muted);
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+/* ---------------- FINAL ---------------- */
+
+.final {
+    min-height: 70vh;
+    display: flex;
+    align-items: center;
+    text-align: center;
+    justify-content: center;
+    background:
+        radial-gradient(circle at center, rgba(141,46,37,.14), transparent 45%),
+        #080706;
+}
+
+.final-content {
+    max-width: 900px;
+}
+
+.final h2 {
+    font-family: Cinzel, serif;
+    font-size: clamp(38px, 6vw, 70px);
+    line-height: 1.15;
+}
+
+.final h2 span {
+    color: var(--gold-light);
+}
+
+.final p {
+    color: var(--muted);
+    max-width: 680px;
+    margin: 30px auto;
+    font-size: 16px;
+}
+
+.final-tag {
+    display: inline-block;
+    margin-top: 25px;
+    font-family: Cinzel, serif;
+    font-size: 18px;
+    color: var(--gold);
+}
+
+/* ---------------- FOOTER ---------------- */
+
+footer {
+    border-top: 1px solid var(--white-border);
+    padding: 35px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: #625e57;
+    font-size: 11px;
+}
+
+footer strong {
+    color: #908979;
+    font-family: Cinzel, serif;
+}
+
+/* ---------------- ANIMATION ---------------- */
+
+.reveal {
+    opacity: 0;
+    transform: translateY(25px);
+    transition: opacity .8s ease, transform .8s ease;
+}
+
+.reveal.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* ---------------- MOBILE ---------------- */
+
+@media (max-width: 800px) {
+
+    nav {
+        padding: 0 20px;
+    }
+
+    nav .links {
+        display: none;
+    }
+
+    section {
+        padding: 85px 22px;
+    }
+
+    .hero {
+        min-height: 90vh;
+    }
+
+    .hero h1 {
+        font-size: 52px;
+    }
+
+    .hero-sub {
+        font-size: 15px;
+    }
+
+    .story-grid {
+        grid-template-columns: 1fr;
+        gap: 45px;
+    }
+
+    .stat-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .stat {
+        border-bottom: 1px solid var(--border);
+    }
+
+    .stat:nth-child(2) {
+        border-right: 0;
+    }
+
+    .mission-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .documentary-box {
+        grid-template-columns: 1fr;
+        padding: 35px 25px;
+        gap: 40px;
+    }
+
+    .documentary-side {
+        border-left: 0;
+        border-top: 1px solid var(--border);
+        padding: 35px 0 0;
+    }
+
+    .route-line {
+        width: 70px;
+        margin: 0 12px;
+    }
+
+    .route-side {
+        font-size: 15px;
+    }
+
+    footer {
+        flex-direction: column;
+        gap: 10px;
+        text-align: center;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- NAVIGATION -->
+
+<nav>
+    <div class="logo">#<span>warbandıyaşat</span></div>
+
+    <div class="links">
+        <a href="#hikaye">Hikâye</a>
+        <a href="#amac">Amaç</a>
+        <a href="#destek">Destekçiler</a>
+        <a href="#belgesel">Belgesel</a>
+    </div>
+</nav>
+
+
+<!-- HERO -->
+
+<header class="hero">
+
+    <div class="hero-content reveal">
+
+        <div class="eyebrow">
+            Mount & Blade: Warband
+        </div>
+
+        <h1>
+            Calradia<br>
+            <span>yeniden çağırıyor.</span>
+        </h1>
+
+        <p class="hero-sub">
+            Türkiye'den başlayan, oyuncuları yeniden Calradia'ya
+            çağıran ve Warband'ın ruhunu yaşatmayı amaçlayan
+            topluluk hareketi.
+        </p>
+
+        <div class="hero-meta">
+            <div class="badge">AĞUSTOS 2026</div>
+            <div class="badge">TÜRKİYE → DÜNYA</div>
+            <div class="badge">TOPLULUK HAREKETİ</div>
+        </div>
+
+    </div>
+
+    <div class="scroll">
+        AŞAĞI KAYDIR
+    </div>
+
+</header>
+
+
+<!-- STORY -->
+
+<section class="story" id="hikaye">
+
+    <div class="container">
+
+        <div class="story-grid">
+
+            <div class="reveal">
+
+                <div class="section-label">
+                    Hikâyenin başlangıcı
+                </div>
+
+                <h2 class="section-title">
+                    Bir oyundan fazlası.
+                </h2>
+
+                <p class="section-text">
+                    Mount & Blade: Warband yıllar önce çıkmış olabilir.
+                    Fakat Calradia hiçbir zaman gerçekten sessizleşmedi.
+                    Oyuncuları, modları, videoları ve topluluklarıyla
+                    yaşamaya devam etti.
+                </p>
+
+                <p class="section-text" style="margin-top:18px;">
+                    2026 yılının Ağustos ayında Türkiye'de yeni bir
+                    hareket ortaya çıktı: <strong>#warbandıyaşat</strong>.
+                </p>
+
+            </div>
+
+            <div class="reveal">
+
+                <div class="quote">
+                    <p>
+                        "Amaç yeni bir imparatorluk kurmak değil;
+                        zaten var olan ruhu yeniden uyandırmaktı."
+                    </p>
+
+                    <small>
+                        — #warbandıyaşat
+                    </small>
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- STATS -->
+
+<section class="stats">
+
+    <div class="container">
+
+        <div class="stat-grid reveal">
+
+            <div class="stat">
+                <strong>100+</strong>
+                <span>Geri dönen oyuncu</span>
+            </div>
+
+            <div class="stat">
+                <strong>20+</strong>
+                <span>İçerik üreticisi</span>
+            </div>
+
+            <div class="stat">
+                <strong>100K+</strong>
+                <span>Erişim</span>
+            </div>
+
+            <div class="stat">
+                <strong>1</strong>
+                <span>Ortak amaç</span>
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- MISSION -->
+
+<section class="mission" id="amac">
+
+    <div class="container">
+
+        <div class="reveal">
+
+            <div class="section-label">
+                Projenin amacı
+            </div>
+
+            <h2 class="section-title">
+                Merkezi bir sistem.<br>
+                Ortak bir ruh.
+            </h2>
+
+            <p class="section-text">
+                #warbandıyaşat yalnızca bir etiket değildi.
+                Oyuncuları, içerik üreticilerini, mod geliştiricilerini
+                ve Warband'a gönül veren herkesi aynı merkezde
+                buluşturabilecek bir yapı oluşturmayı hedefledi.
+            </p>
+
+        </div>
+
+
+        <div class="mission-grid">
+
+            <div class="card reveal">
+
+                <div class="number">01 — GERİ DÖNÜŞ</div>
+
+                <h3>Calradia'ya Dön</h3>
+
+                <p>
+                    Yıllar önce Warband oynayan oyuncuları yeniden
+                    oyunun dünyasına çağırmak ve eski topluluk ruhunu
+                    canlandırmak.
+                </p>
+
+            </div>
+
+
+            <div class="card reveal">
+
+                <div class="number">02 — BİRLİKTELİK</div>
+
+                <h3>Tek Bir Merkez</h3>
+
+                <p>
+                    Destekçilerin, katılımcıların, içerik üreticilerinin
+                    ve hatta projeyi sorgulayanların bile bir araya
+                    gelebileceği ortak bir alan oluşturmak.
+                </p>
+
+            </div>
+
+
+            <div class="card reveal">
+
+                <div class="number">03 — RUH</div>
+
+                <h3>Warband'ı Yaşat</h3>
+
+                <p>
+                    Oyunun yalnızca oynanmasını değil; onun etrafında
+                    yıllar içerisinde oluşan kültürün, mizahın,
+                    modların ve topluluğun yaşamasını sağlamak.
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- SUPPORTERS -->
+
+<section class="supporters" id="destek">
+
+    <div class="container">
+
+        <div class="reveal">
+
+            <div class="section-label">
+                Bu hareket yalnız değildi
+            </div>
+
+            <h2 class="section-title">
+                Arkasında bir topluluk vardı.
+            </h2>
+
+            <p class="section-text" style="margin:auto;">
+                Proje büyüdükçe farklı çevrelerden insanlar ve
+                topluluklar harekete destek verdi.
+            </p>
+
+        </div>
+
+
+        <div class="supporter-list reveal">
+
+            <div class="supporter">
+                Cihat ve Haçlılar Modu
+            </div>
+
+            <div class="supporter">
+                Osmanlı Senaryosu Modu
+            </div>
+
+            <div class="supporter">
+                Förbır
+            </div>
+
+            <div class="supporter">
+                Derthert
+            </div>
+
+            <div class="supporter">
+                20+ İçerik Üreticisi
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- TIMELINE -->
+
+<section class="timeline">
+
+    <div class="container">
+
+        <div class="reveal">
+
+            <div class="section-label">
+                Hareketin yolculuğu
+            </div>
+
+            <h2 class="section-title">
+                Türkiye'den başladı.
+            </h2>
+
+            <p class="section-text">
+                Başlangıçta yalnızca Türk Warband topluluğuna
+                yönelik görünen hareket, zamanla sınırlarını aşarak
+                uluslararası Warband topluluğuna ulaşmaya başladı.
+            </p>
+
+        </div>
+
+
+        <div class="timeline-wrap">
+
+            <div class="timeline-item reveal">
+
+                <div class="timeline-dot"></div>
+
+                <h3>Fikir ortaya çıktı</h3>
+
+                <p>
+                    Oprionn, Warband topluluğunun dağınık yapısını
+                    tek bir merkez etrafında birleştirme fikriyle
+                    #warbandıyaşat projesini başlattı.
+                </p>
+
+            </div>
+
+
+            <div class="timeline-item reveal">
+
+                <div class="timeline-dot"></div>
+
+                <h3>Topluluk harekete geçti</h3>
+
+                <p>
+                    İçerik üreticileri, modlar, sanatçılar ve oyuncular
+                    projeye dahil oldu. Yeni Warband çizimleri üretildi,
+                    içerikler paylaşıldı ve oyuncular tekrar Calradia'ya döndü.
+                </p>
+
+            </div>
+
+
+            <div class="timeline-item reveal">
+
+                <div class="timeline-dot"></div>
+
+                <h3>Türkiye'de büyüdü</h3>
+
+                <p>
+                    Proje Türk sosyal medyasında ve medya kanallarında
+                    yüz binlerce kişiye ulaştı.
+                </p>
+
+            </div>
+
+
+            <div class="timeline-item reveal">
+
+                <div class="timeline-dot"></div>
+
+                <h3>Dünyaya açıldı</h3>
+
+                <p>
+                    Hareket Reddit ve uluslararası Warband topluluğuna
+                    taşındı. Türkiye'de başlayan proje artık
+                    Calradia'nın tamamına seslenmeye başladı.
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- GLOBAL -->
+
+<section class="global">
+
+    <div class="container">
+
+        <div class="global-content reveal">
+
+            <div class="section-label">
+                Bir sonraki sınır
+            </div>
+
+            <h2 class="section-title">
+                Türkiye'den Calradia'ya.
+            </h2>
+
+            <p class="section-text" style="margin:auto;">
+                Projenin başlangıç noktası Türkiye olabilir.
+                Fakat Warband'ın kendisi hiçbir ülkeye ait değil.
+                Bu yüzden hareketin hikâyesi de sınırların ötesine
+                taşınmaya başladı.
+            </p>
+
+            <div class="route">
+
+                <div class="route-side">
+                    TÜRKİYE
+                </div>
+
+                <div class="route-line"></div>
+
+                <div class="route-side">
+                    CALRADIA
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- DOCUMENTARY -->
+
+<section class="documentary" id="belgesel">
+
+    <div class="container">
+
+        <div class="documentary-box reveal">
+
+            <div>
+
+                <div class="section-label">
+                    Bu hikâye burada bitmeyecek
+                </div>
+
+                <h2 class="section-title">
+                    Bir gün kayıtlar
+                    konuşacak.
+                </h2>
+
+                <p>
+                    Hiçbir topluluk projesi sonsuza kadar süremez.
+                    Bu yüzden #warbandıyaşat özellikle Ağustos ayıyla
+                    sınırlı bir hareket olarak tasarlandı.
+                </p>
+
+                <p>
+                    Fakat yapılanlar kaybolmayacak.
+                    Projenin tamamı süreç boyunca arşivleniyor ve
+                    ileride belgesel tarzında hazırlanacak bir video
+                    ile anlatılması planlanıyor.
+                </p>
+
+            </div>
+
+
+            <div class="documentary-side">
+
+                <strong>AĞUSTOS</strong>
+
+                <span>
+                    Projenin aktif dönemi
+                </span>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- FINAL -->
+
+<section class="final">
+
+    <div class="final-content reveal">
+
+        <div class="section-label">
+            Son söz
+        </div>
+
+        <h2>
+            Mesele bir taç<br>
+            <span>takmak değildi.</span>
+        </h2>
+
+        <p>
+            Oprionn için mesele kendisine "İmparator", "Kral" ya da
+            başka büyük bir unvan vermek değildi.
+
+            Mesele, insanların gerçekten bir araya gelebileceği
+            başarılı bir grassroots hareket kurmaktı.
+
+            Öyle bir hareket ki; yıllardır Warband topluluğunun
+            parçası olan insanları tekrar bir araya getirsin,
+            yeni oyuncular kazandırsın ve Cihat ve Haçlılar gibi
+            büyük modları bile arkasına alabilsin.
+        </p>
+
+        <div class="final-tag">
+            #warbandıyaşat
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- FOOTER -->
+
+<footer>
+
+    <div>
+        <strong>#warbandıyaşat</strong>
+        <br>
+        Mount & Blade: Warband
+    </div>
+
+    <div>
+        Türkiye'den globale · 2026
+    </div>
+
+</footer>
+
+
+<script>
+
+/* Scroll reveal */
+
+const elements = document.querySelectorAll('.reveal');
+
+const observer = new IntersectionObserver(
+    entries => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('show');
+                observer.unobserve(entry.target);
+            }
+        });
+    },
+    {
+        threshold: 0.12
+    }
+);
+
+elements.forEach(element => {
+    observer.observe(element);
+});
+
+</script>
+
+</body>
+</html>
